@@ -10,7 +10,10 @@
     <img src="assets/luban-pillars.svg" width="560" alt="Plan · Execute · Verify · Memory">
   </picture></p>
   <!-- project-links:start -->
-  <p><a href="https://liutong-luban-project.netlify.app/">Project</a> · <a href="project-page.zh-CN.md#arxiv">arXiv</a> · <a href="atomic-skills.zh-CN.md">原子技能</a> · <a href="demo-gallery.zh-CN.md">Demos</a> · <a href="README.zh-CN.md">Docs</a></p>
+  <p>
+    <a href="https://liutong-luban-project.netlify.app/"><img src="https://raw.githubusercontent.com/Luban-Agents/Luban/refs/heads/main/docs/assets/badges/project-zh.svg" width="99" height="32" alt="项目页"></a>&nbsp;<a href="https://github.com/Luban-Agents/Luban/blob/main/docs/project-page.zh-CN.md#arxiv"><img src="https://raw.githubusercontent.com/Luban-Agents/Luban/refs/heads/main/docs/assets/badges/arxiv.svg" width="93" height="32" alt="arXiv"></a>
+    <a href="https://github.com/Luban-Agents/Luban/blob/main/docs/atomic-skills.zh-CN.md"><img src="https://raw.githubusercontent.com/Luban-Agents/Luban/refs/heads/main/docs/assets/badges/skills-zh.svg" width="114" height="32" alt="原子技能"></a>&nbsp;<a href="https://github.com/Luban-Agents/Luban/blob/main/docs/README.zh-CN.md"><img src="https://raw.githubusercontent.com/Luban-Agents/Luban/refs/heads/main/docs/assets/badges/docs-zh.svg" width="114" height="32" alt="使用指南"></a>
+  </p>
   <!-- project-links:end -->
 </div>
 
