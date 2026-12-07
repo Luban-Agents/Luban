@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>原子技能工作台</title>
+  <style>
+    :root { --ink:#182c43; --muted:#617287; --border:#dce5ec; --blue:#205e78;
+      --bg:#f5f8fa; --green:#20785e; --amber:#98601e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink); background:var(--bg); }
+    button,input,select,textarea { font:inherit; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    button { cursor:pointer; }
+    a { color:var(--blue); }
+    .shell { min-height:100vh; display:grid; grid-template-columns:230px minmax(0,1fr); }
+    aside { padding:32px 20px; background:#142d42; color:#fff; }
+    .brand { font-size:24px; line-height:1.4; font-weight:700; margin-bottom:5px; }
+    .version { color:#9ab9cc; font-size:12px; margin-bottom:34px; }
+    nav { display:grid; gap:8px; }
+    nav button { text-align:left; border:0; color:#bed0dc; padding:13px 16px;
+      background:transparent; border-radius:8px; }
+    nav button.active { color:#fff; background:#2b526c; }
+    .aside-note { margin-top:48px; color:#9ab9cc; font-size:12px; }
+    main { padding:32px 42px; min-width:0; max-width:1600px; }
+    header { display:flex; justify-content:space-between; align-items:flex-start;
+      gap:16px; margin-bottom:27px; }
+    h1 { margin:0; font-size:27px; letter-spacing:-.6px; }
+    h2 { margin:0 0 12px; font-size:19px; }
+    h3 { margin:18px 0 8px; font-size:15px; }
+    p { margin:8px 0; }
+    .muted { color:var(--muted); }
+    .mode { background:#e8f0f4; padding:7px 13px; border-radius:20px;
+      white-space:nowrap; font-size:12px; color:var(--blue); }
+    .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+    .card,.panel { background:#fff; border:1px solid var(--border); border-radius:12px; }
+    .card { padding:22px; }
+    .card strong { display:block; font-size:36px; line-height:1.4; }
+    .card span { color:var(--muted); font-size:13px; }
+    .panel { padding:24px; margin-top:20px; }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .callout { background:#edf4f8; border-left:3px solid var(--blue); padding:14px 18px;
+      margin:18px 0; color:#355369; font-size:14px; }
+    .steps { display:grid; gap:15px; margin-top:18px; }
+    .step { display:flex; gap:14px; align-items:flex-start; }
+    .num { min-width:28px; height:28px; text-align:center; background:#edf4f8;
+      color:var(--blue); border-radius:50%; font-weight:700; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .button { display:inline-block; text-decoration:none; background:var(--blue); color:white;
+      border:0; border-radius:7px; padding:9px 15px; font-size:14px; }
+    .button.secondary { color:var(--blue); background:#edf4f8; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+    input,select { border:1px solid var(--border); border-radius:7px; padding:9px 12px;
+      color:var(--ink); background:white; }
+    input { flex:1; min-width:180px; }
+    .catalog-layout { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:18px; }
+    .table-wrap { overflow:auto; max-height:68vh; border:1px solid var(--border);
+      border-radius:9px; background:white; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th,td { text-align:left; padding:12px 14px; border-bottom:1px solid #edf1f4; }
+    th { background:#eef3f6; position:sticky; top:0; font-weight:600; }
+    tbody tr { cursor:pointer; }
+    tbody tr:hover,tbody tr.selected { background:#f0f7fa; }
+    .tag { display:inline-block; padding:3px 8px; font-size:12px; border-radius:5px;
+      background:#edf0f3; color:#667381; white-space:nowrap; }
+    .tag.verified { background:#e8f5ee; color:var(--green); }
+    .tag.backend_bound { background:#fff2df; color:var(--amber); }
+    .tag.controlled_case_passed { background:#e8f5ee; color:var(--green); }
+    .tag.unverified_missing_vacuum_feedback { background:#fff2df; color:var(--amber); }
+    .detail { margin-top:0; overflow:auto; max-height:68vh; }
+    .detail ul { padding-left:18px; font-size:13px; overflow-wrap:anywhere; }
+    .detail pre { max-height:240px; }
+    pre { padding:16px; border-radius:7px; background:#f0f4f7; overflow:auto;
+      font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre-wrap;
+      overflow-wrap:anywhere; }
+    textarea { width:100%; min-height:370px; border:1px solid var(--border); border-radius:8px;
+      padding:16px; font:13px/1.7 ui-monospace,Menlo,monospace; resize:vertical; }
+    .error { color:#a13d36; }
+    .ok { color:var(--green); }
+    .view[hidden] { display:none; }
+    .line { padding:12px 0; border-bottom:1px solid #edf1f4; }
+    .timeline { margin-top:18px; max-height:470px; overflow:auto; }
+    .timeline .line { display:flex; gap:15px; justify-content:space-between; }
+    .count { font-size:12px; margin-top:12px; }
+    .scope { padding:8px 12px; background:#fff4e4; color:#825722; border-radius:6px;
+      font-size:12px; }
+    @media(max-width:1100px) {
+      .catalog-layout { grid-template-columns:1fr; }
+      .detail { max-height:none; }
+      main { padding:28px; }
+    }
+    @media(max-width:700px) {
+      .shell { display:block; }
+      aside { padding:18px; }
+      .brand { font-size:19px; }
+      .version { margin-bottom:14px; }
+      nav { display:flex; overflow:auto; gap:4px; }
+      nav button { padding:8px 12px; white-space:nowrap; }
+      .aside-note { display:none; }
+      main { padding:22px 16px; }
+      header { display:block; }
+      .mode { display:inline-block; margin-top:12px; }
+      .cards { grid-template-columns:1fr 1fr; gap:10px; }
+      .card { padding:16px; }
+      .card strong { font-size:30px; }
+      .split { display:block; }
+      .panel { padding:18px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand">原子技能工作台</div>
+    <div class="version">ATOMIC SKILL SOFTWARE · V1.0</div>
+    <nav aria-label="主要功能">
+      <button class="active" data-view="overview">总览</button>
+      <button data-view="skills">技能目录</button>
+      <button data-view="program">程序编排</button>
+      <button data-view="evidence">证据与日志</button>
+    </nav>
+    <div class="aside-note">技能定义 · 有限编排 · 验证证据<br>独立软件工作区</div>
+  </aside>
+  <main>
+    <header>
+      <div><h1 id="page-title">项目总览</h1><p class="muted" id="subtitle">查看最新实验与软件状态。</p></div>
+      <div class="actions"><span class="mode">当前模式：离线工作台</span><button class="button secondary" id="refresh-status">刷新状态</button></div>
+    </header>
+    <div id="global-error" class="callout error" hidden></div>
+    <section class="view" id="overview">
+      <div class="cards" id="summary-cards"></div>
+      <div class="callout" id="current-scope"></div>
+      <div class="split">
+        <div class="panel"><h2>已完成与待推进</h2><div id="milestones"></div></div>
+        <div class="panel"><h2>实验与材料状态</h2><div id="project-summary"></div><div class="actions" id="report-links" style="margin-top:18px"></div></div>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <h2>第一次使用</h2>
+          <div class="steps">
+            <div class="step"><span class="num">1</span><div><b>查看技能</b><p class="muted">按名称、类别和阶段筛选，了解输入、输出和需要的能力。</p></div></div>
+            <div class="step"><span class="num">2</span><div><b>核对证据</b><p class="muted">查看历史结果、图片和日志，以及已知限制。</p></div></div>
+            <div class="step"><span class="num">3</span><div><b>检查程序</b><p class="muted">用有限步骤组合技能，先校验再进入后续执行阶段。</p></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>冻结目录检查</h2>
+          <div id="validation-summary"></div>
+          <p class="muted">检查契约结构、依赖关系、阶段一致性及证据文件是否存在。</p>
+          <div class="actions" style="margin-top:18px">
+            <a class="button" href="/api/report" download="catalog_report.json">下载完整报告</a>
+            <a class="button secondary" href="/api/report.csv" download="skill_inventory.csv">下载技能清单</a>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>运行一个状态读取示例</h2>
+        <p class="muted">使用内置示例状态走一遍输入校验、状态读取和结果验证。数据来自软件示例，结果保持 unverified。</p>
+        <button class="button secondary" id="demo-button">运行示例</button>
+        <pre id="demo-result" hidden></pre>
+      </div>
+    </section>
+    <section class="view" id="skills" hidden>
+      <div class="toolbar">
+        <input id="search" aria-label="搜索技能" placeholder="搜索技能 ID、名称或说明">
+        <select id="category" aria-label="技能类别"><option value="">全部类别</option></select>
+        <select id="verification" aria-label="最新实验结果"><option value="">全部实验结果</option><option value="controlled_case_passed">受控通过</option></select>
+        <select id="stage" aria-label="技能阶段"><option value="">全部目录阶段</option><option value="verified">历史已验证</option><option value="backend_bound">历史已绑定后端</option><option value="declared">历史已定义</option></select>
+      </div>
+      <div class="catalog-layout">
+        <div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>技能</th><th>类别</th><th>最新实验</th><th>目录阶段</th></tr></thead><tbody id="skill-rows"></tbody></table></div>
+          <p class="muted count" id="skill-count"></p>
+        </div>
+        <div class="panel detail" id="skill-detail"><p class="muted">选择一个技能查看详情。</p></div>
+      </div>
+    </section>
+    <section class="view" id="program" hidden>
+      <div class="scope">此处检查程序结构与契约。当前没有启动真实执行。</div>
+      <div class="split">
+        <div class="panel"><h2>有限技能程序</h2><p class="muted">每个步骤指定技能、输入和版本。最多 32 步，每步最多 3 次尝试。</p>
+          <textarea id="program-input" aria-label="技能程序 JSON" spellcheck="false"></textarea>
+          <div class="actions" style="margin-top:15px"><button class="button" id="validate-program">校验程序</button><button class="button secondary" id="reload-example">加载示例</button></div>
+        </div>
+        <div class="panel"><h2>校验结果</h2><p class="muted">校验通过后显示已解析的技能版本。缺字段、错误类型和非法步骤会明确报错。</p><pre id="program-result">等待校验。</pre></div>
+      </div>
+    </section>
+    <section class="view" id="evidence" hidden>
+      <div class="scope">本页查看已有文件与终态日志。回放不产生新的真实成功率或进化证据。</div>
+      <div class="panel"><h2>最新实验复核</h2><div id="experiment-evidence"></div><div class="actions" id="evidence-report-links" style="margin-top:18px"></div></div>
+      <div class="panel"><h2>冻结目录历史日志</h2>
+        <div class="toolbar"><select id="trace-select" aria-label="历史日志"></select><button class="button" id="trace-button">解析日志</button></div>
+        <div id="trace-summary" class="muted">选择一份日志查看已完成的调用。</div>
+        <div id="timeline" class="timeline"></div>
+      </div>
+      <div class="panel"><h2>最新技能结果索引</h2><div id="evidence-list"></div></div>
+    </section>
+  </main>
+</div>
+<script>
+  const labels = {declared:'已定义',backend_bound:'已绑定后端',verified:'历史已验证',evolved:'已进化',promoted:'已批准'};
+  const experimentLabels = {controlled_case_passed:'受控通过',unverified_missing_vacuum_feedback:'未验证'};
+  const titles = {overview:['项目总览','查看最新实验与软件状态。'],skills:['技能目录','查看最新实验结果、验证范围和冻结目录阶段。'],program:['程序编排','组合有限技能步骤并检查输入。'],evidence:['证据与日志','查看最新实验复核与历史调用记录。']};
+  let report,selectedId;
+  const $ = id => document.getElementById(id);
+  const escapeText = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pretty = value => JSON.stringify(value,null,2);
+  const experimentTag = latest => `<span class="tag ${escapeText(latest?.status||'')}" title="${escapeText('最新受控实验状态，通过范围与证据见技能详情')}">${experimentLabels[latest?.status]||'未载入'}</span>`;
+  const artifactLinks = artifacts => (artifacts||[]).filter(x=>x.present).map(x=>`<a class="button secondary" href="/artifact?ref=${encodeURIComponent(x.ref)}" download>${escapeText(x.ref=== 'experiments/workbench_status.json'?'64项复核数据 JSON':x.ref.split('/').pop())}</a>`).join('');
+  async function request(path,payload) {
+    const response = await fetch(path,payload===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const result = await response.json();
+    if(!response.ok) throw Error(result.error || '请求失败');
+    return result;
+  }
+  function activate(view) {
+    document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==view);
+    document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
+    $('page-title').textContent=titles[view][0];$('subtitle').textContent=titles[view][1];
+  }
+  document.querySelectorAll('nav button').forEach(x=>x.onclick=()=>activate(x.dataset.view));
+  function showSkill(id) {
+    selectedId=id;const skill=report.skills.find(x=>x.id===id);
+    const latest=skill.latest_verification,selected=latest?.selected;
+    $('skill-detail').innerHTML=`<h2>${escapeText(skill.id)} ${escapeText(skill.name_zh)}</h2>${experimentTag(latest)}<p class="muted">${escapeText(skill.description)}</p><h3>最新验证范围</h3><p>${escapeText(latest?.scope_note||'本副本尚未载入最新实验复核。')}</p>${latest?`<p class="muted">本批 ${latest.current_batch_runtime_invocations} 次终态，严格通过 ${latest.current_batch_passed} 次；前批选定阶段通过 ${latest.prior_selected_phase_passed} 次。</p>`:''}${selected?`<h3>选定调用</h3><p>${escapeText(selected.status)} · ${escapeText(selected.verdict)} · 独立参考复核</p><p class="muted">${escapeText(selected.reference_scope)}</p><pre>${escapeText(pretty({invocation_id:selected.invocation_id,evidence:selected.evidence_ref,metrics:selected.metrics}))}</pre>`:latest?`<h3>缺少的反馈</h3><p>${escapeText((latest.blocking_contract_fields||[]).join(' · '))}</p><pre>${escapeText(latest.component_evidence)}</pre>${latest.feedback_audit?`<h3>SDK反馈通道审计 · ${escapeText(latest.feedback_audit.audited_on)}</h3><p class="scope">${escapeText(latest.feedback_audit.note)}</p><p class="muted">审计证据：${escapeText(latest.feedback_audit.evidence_ref)}</p>`:''}`:''}<h3>所需能力</h3><p>${skill.required_capabilities.map(escapeText).join(' · ')}</p><details><summary>冻结目录记录 · ${labels[skill.stage]||escapeText(skill.stage)}</summary><p>${escapeText(skill.measured||'当时尚无后端证据。')}</p>${skill.measurement_note?`<p class="scope">${escapeText(skill.measurement_note)}</p>`:''}<h3>历史日志终态</h3><pre>${escapeText(pretty(skill.historical_runtime_status_counts))}</pre><p class="muted">历史下一步：${escapeText(skill.next_step)}</p><ul>${skill.evidence.map(e=>`<li><a href="/evidence?ref=${encodeURIComponent(e.ref)}" target="_blank" rel="noopener">${escapeText(e.ref.split('/').slice(-2).join('/'))}</a> ${e.present?'✓':'缺失'}</li>`).join('')||'<li>尚无文件</li>'}</ul></details><details><summary>输入与输出契约</summary><pre>${escapeText(pretty({version:skill.contract_version,inputs:skill.contract.inputs,outputs:skill.contract.outputs,failure_codes:skill.contract.failure_codes}))}</pre></details>`;
+    renderSkills();
+  }
+  function renderSkills() {
+    const term=$('search').value.toLowerCase();
+    const rows=report.skills.filter(x=>(!$('category').value||x.category===$('category').value)&&(!$('stage').value||x.stage===$('stage').value)&&(!$('verification').value||x.latest_verification?.status===$('verification').value)&&[x.id,x.name,x.name_zh,x.description,x.latest_verification?.scope_note].join(' ').toLowerCase().includes(term));
+    $('skill-rows').innerHTML=rows.map(x=>`<tr data-id="${escapeText(x.id)}" class="${x.id===selectedId?'selected':''}" tabindex="0"><td><b>${escapeText(x.id)}</b></td><td>${escapeText(x.name_zh)}<br><span class="muted">${escapeText(x.name)}</span></td><td>${escapeText(x.category)}</td><td>${experimentTag(x.latest_verification)}</td><td><span class="tag ${escapeText(x.stage)}">${labels[x.stage]||escapeText(x.stage)}</span></td></tr>`).join('');
+    $('skill-count').textContent=`显示 ${rows.length} / ${report.skills.length} 项技能`;
+    $('skill-rows').querySelectorAll('tr').forEach(x=>{x.onclick=()=>showSkill(x.dataset.id);x.onkeydown=e=>{if(e.key==='Enter')showSkill(x.dataset.id);};});
+  }
+  ['search','category','stage','verification'].forEach(id=>$(id).oninput=renderSkills);
+  function renderStatus() {
+    const status=report.project_status,summary=status.summary;
+    $('current-scope').textContent=status.available?`状态更新 ${status.updated_on} · 实验结项 ${status.experiment_completed_on}。${status.scope_note}`:'本副本尚未载入最新实验记录，以下仅展示冻结目录状态。';
+    const cards=status.available?[[summary.total_skills,'技能契约'],[summary.controlled_passed_skills,'受控通过'],[summary.v23_replacement_added_skills??0,'v2.3 替换新增'],[summary.reviewed_skills,'已逐项复核']]:[[report.skills.length,'技能契约'],[report.stage_counts.verified,'历史已验证'],[report.stage_counts.backend_bound,'历史已绑定后端'],[report.stage_counts.declared,'历史已定义']];
+    $('summary-cards').innerHTML=cards.map(([count,label])=>`<div class="card"><strong>${count}</strong><span>${label}</span></div>`).join('');
+    $('milestones').innerHTML=(status.milestones||[]).map(x=>`<div class="line"><b>${escapeText(x.name)}</b> <span class="tag ${x.status==='completed'?'verified':'backend_bound'}">${x.status==='completed'?'已完成':'按停止条件结项'}</span><p class="muted">${escapeText(x.detail)}</p></div>`).join('')||'<p class="muted">未载入最新项目记录。</p>';
+    if(status.available) {
+      const runtime=status.runtime,pairs=status.paired_evaluation,validation=status.software_validation;
+      $('project-summary').innerHTML=`<div class="line"><b>严格复核 ${runtime.strict_passed} / ${runtime.invocations} 条本批调用</b><p class="muted">原始 succeeded ${runtime.status_counts.succeeded}，failed ${runtime.status_counts.failed}，infrastructure_error ${runtime.status_counts.infrastructure_error}；${runtime.audit_excluded} 条旧弱验证成功已排除。</p></div><div class="line"><b>实验报告 ${status.evidence_archive.report_pages} 页</b><p class="muted">${status.evidence_archive.raw_files} 份原始文件已整理；本批新增付费API ${status.budgets.new_paid_api_requests} 次。</p></div><div class="line"><b>软件测试 · ${validation.checked_on}</b><p class="muted">本地 ${validation.local_tests_passed} 项、远端 ${validation.remote_tests_passed} 项通过。</p></div><div class="line"><b>配对候选：已隔离，未晋级</b><p class="muted">留出 ${pairs.held_out_completed_pairs}/${pairs.held_out_planned_pairs} 对完成，${pairs.held_out_unexecuted_pairs} 对未执行。${escapeText(pairs.scope_note)}</p></div>`;
+      $('experiment-evidence').innerHTML=`<p><b>${summary.reviewed_skills}项逐项复核：${summary.controlled_passed_skills}项受控通过（目录v2.3口径）。</b></p><p>本批${runtime.invocations}条Runtime，严格通过${runtime.strict_passed}条；2026-10-03批次205条调用与121条严格通过见历史报告，排除${runtime.audit_excluded}条弱验证口径以各批次记录为准；原始文件保留。</p>${status.feedback_audit?`<p class="scope">SDK反馈通道审计 ${escapeText(status.feedback_audit.audited_on)}：${escapeText(status.feedback_audit.note)}</p>`:''}<p class="muted">替换批次技能预算${status.budgets.skill_budget.used}/${status.budgets.skill_budget.limit}，本地模型forward ${status.budgets.model_budget.used}/${status.budgets.model_budget.limit}（2026-10-03批次口径），本批新增付费API ${status.budgets.new_paid_api_requests}次。</p><p>前批${status.prior_programs.program_episodes}次有限程序目标通过。${escapeText(status.prior_programs.scope_note)}</p><p>${escapeText(pairs.scope_note)}</p><p class="muted">${escapeText(status.scope_note)}</p>`;
+    } else {$('project-summary').textContent='未载入最新实验记录。';$('experiment-evidence').textContent='未载入最新实验记录。';}
+    $('report-links').innerHTML=artifactLinks(status.artifacts);$('evidence-report-links').innerHTML=artifactLinks(status.artifacts);
+  }
+  async function example() {$('program-input').value=pretty(await request('/api/example'));}
+  $('reload-example').onclick=example;
+  $('validate-program').onclick=async()=>{
+    try {$('program-result').textContent=pretty(await request('/api/program/validate',JSON.parse($('program-input').value)));$('program-result').className='ok';}
+    catch(error){$('program-result').textContent=error.message;$('program-result').className='error';}
+  };
+  $('trace-button').onclick=async()=>{
+    try {const result=await request('/api/trace/summary',{ref:$('trace-select').value});
+      $('trace-summary').textContent=`${result.event_count} 条事件，${result.invocation_count} 次已完成调用。${result.note}`;
+      $('timeline').innerHTML=result.records.map(x=>`<div class="line"><div><b>${escapeText(x.skill_ref)}</b><br><span class="muted">${escapeText(x.timestamp)}</span></div><span class="tag">${escapeText(x.status)}</span></div>`).join('');
+    }catch(error){$('trace-summary').textContent=error.message;$('timeline').innerHTML='';}
+  };
+  $('demo-button').onclick=async()=>{
+    $('demo-button').disabled=true;$('demo-result').hidden=false;
+    try {const result=await request('/api/demo-state',{});$('demo-result').textContent=pretty({scope:result.evidence_scope,note:result.note,status:result.result.status,outputs:result.result.outputs,verification:result.result.verification});}
+    catch(error){$('demo-result').textContent=error.message;}
+    finally{$('demo-button').disabled=false;}
+  };
+  async function init() {
+    try {report=await request('/api/catalog');
+      const counts=report.stage_counts;
+      renderStatus();
+      $('validation-summary').innerHTML=`<p class="${report.valid?'ok':'error'}"><b>${report.valid?'目录检查通过':'存在待修复问题'}</b></p><p>目录 V${escapeText(report.catalog_version)} · ${report.evidence_file_count} 个历史证据引用</p><p class="muted">冻结阶段：${counts.verified}历史已验证 / ${counts.backend_bound}已绑定 / ${counts.declared}已定义。最新受控实验另列。</p>${report.issues.map(x=>`<p class="error">${escapeText(x)}</p>`).join('')}`;
+      const category=$('category').value;$('category').innerHTML='<option value="">全部类别</option>';
+      Object.keys(report.category_counts).forEach(x=>{const option=document.createElement('option');option.value=x;option.textContent=x;$('category').append(option);});
+      $('category').value=category;$('trace-select').innerHTML='';
+      const traces=[...new Set(report.skills.flatMap(x=>x.evidence.map(e=>e.ref)).filter(x=>x.endsWith('.jsonl')))];
+      traces.forEach(x=>{const option=document.createElement('option');option.value=x;option.textContent=x.split('/').slice(-2).join('/');$('trace-select').append(option);});
+      $('evidence-list').innerHTML=report.skills.map(x=>`<div class="line"><b>${escapeText(x.id)} ${escapeText(x.name_zh)}</b> ${experimentTag(x.latest_verification)}<p class="muted">${escapeText(x.latest_verification?.scope_note||x.measured)}</p><a href="#" data-skill="${escapeText(x.id)}">查看验证详情与历史证据</a></div>`).join('');
+      $('evidence-list').querySelectorAll('[data-skill]').forEach(x=>x.onclick=e=>{e.preventDefault();['search','category','stage','verification'].forEach(id=>$(id).value='');activate('skills');showSkill(x.dataset.skill);});
+      renderSkills();showSkill(selectedId||'P01');if(!$('program-input').value)await example();$('global-error').hidden=true;
+    }catch(error){$('global-error').hidden=false;$('global-error').textContent=error.message;}
+  }
+  $('refresh-status').onclick=async()=>{$('refresh-status').disabled=true;try{await init();}finally{$('refresh-status').disabled=false;}};
+  init();
+</script>
+</body>
+</html>

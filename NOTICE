@@ -1,0 +1,8 @@
+Luban
+Copyright 2026 The Luban Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+External libraries, simulators, model weights, datasets and assets that Luban can
+connect to are not part of this distribution and retain their own terms. See
+THIRD_PARTY_NOTICES.md for the components referenced or used by this repository.

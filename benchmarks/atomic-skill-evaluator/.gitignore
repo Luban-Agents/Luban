@@ -1,0 +1,9 @@
+.runtime/
+.evaluation.lock
+evaluations/
+environment/local_paths.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/

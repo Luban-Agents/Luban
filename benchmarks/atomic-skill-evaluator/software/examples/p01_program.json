@@ -1,0 +1,17 @@
+{
+  "program_id": "detect-demo",
+  "steps": [
+    {
+      "step_id": "detect",
+      "skill": "P01",
+      "version_constraint": "==2.3.0",
+      "inputs": {
+        "image_ref": "episode://input-frame",
+        "score_threshold": 0.2,
+        "frame_id": "camera",
+        "verification_profile_ref": "profile://demo/p01/v1"
+      },
+      "max_attempts": 1
+    }
+  ]
+}

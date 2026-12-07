@@ -1,0 +1,266 @@
+{
+  "version": "2.4.0",
+  "definition": "同一世界状态中至少两种不同原子技能的有限顺序程序，逐步独立验证并核对最终目标",
+  "threshold": 0.7,
+  "programs": [
+    {
+      "id": "C01",
+      "group": "grasp-force-hold",
+      "name": "抓取后调力并保持",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G03",
+        "G09",
+        "G10"
+      ],
+      "preconditions": "目标位于夹爪内且力控已标定",
+      "state_handoff": "持有关系来自G03输出，G09与G10绑定同一attachment_id",
+      "final_goal": "力调节后保持已抓取对象",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C02",
+      "group": "grasp-pull",
+      "name": "抓取后直线拉动",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G03",
+        "I02"
+      ],
+      "preconditions": "目标位于已注册工作台抓取区域",
+      "state_handoff": "G03的attachment_id绑定I02",
+      "final_goal": "持有同一对象并完成给定拉动位移",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C03",
+      "group": "grasp-lift-align-place",
+      "name": "抓取、抬升、对准与落座",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G03",
+        "I06",
+        "I09",
+        "I08"
+      ],
+      "preconditions": "对象可被夹持且支撑面已注册",
+      "state_handoff": "持续使用同一对象、bench_world和attachment_id",
+      "final_goal": "对象到达支撑面并满足落座终态",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C04",
+      "group": "grasp-lift-flip",
+      "name": "抓取抬升后翻转",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G03",
+        "I06",
+        "I12"
+      ],
+      "preconditions": "对象可夹持且抬升空间无障碍",
+      "state_handoff": "保持同一夹持关系，翻转前完成抬升",
+      "final_goal": "对象完成指定旋转且保持夹持",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C05",
+      "group": "grasp-insert-extract",
+      "name": "抓取抬升、对准、插入与拔出",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G03",
+        "I06",
+        "I09",
+        "I10",
+        "I11"
+      ],
+      "preconditions": "接收孔几何、间隙和对象已注册",
+      "state_handoff": "同一对象与attachment_id连续传递，执行期间无重置",
+      "final_goal": "对象先达到插入深度，再完成拔出位移",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C06",
+      "group": "gimbal-capture",
+      "name": "云台调整后位姿关联采图",
+      "embodiment": "two_axis_gimbal",
+      "steps": [
+        "U01",
+        "U02"
+      ],
+      "preconditions": "云台、相机外参及位姿流已注册",
+      "state_handoff": "U02使用U01执行后的同一相机姿态",
+      "final_goal": "图像与相机位姿满足时间同步要求",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C07",
+      "group": "ground-map-region",
+      "name": "自主定位、占据快照与可通行区估计",
+      "embodiment": "husky_differential_drive",
+      "steps": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "preconditions": "量程传感器、IMU、地图先验与底盘几何已标定",
+      "state_handoff": "N02.outputs.occupancy_ref传给N03",
+      "final_goal": "获得对应同一地图版本的可通行区域",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C08",
+      "group": "ground-move-stop",
+      "name": "底盘直线移动后受控停止",
+      "embodiment": "husky_differential_drive",
+      "steps": [
+        "M08",
+        "M10"
+      ],
+      "preconditions": "平坦场地内存在满足间隙的直线路段",
+      "state_handoff": "保持同一底盘实例，M10在M08后接管停止门控",
+      "final_goal": "完成位移并进入停止门控状态",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C09",
+      "group": "gripper-calibrate-adjust-test",
+      "name": "夹爪标定、调宽与阶跃响应自检",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G11",
+        "G01",
+        "G12"
+      ],
+      "preconditions": "夹爪内无对象",
+      "state_handoff": "同一夹爪顺序执行，不复位执行器",
+      "final_goal": "标定完成后调宽，并完成有限阶跃响应检查",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C10",
+      "group": "gripper-width-hold",
+      "name": "夹爪调宽后保持",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G01",
+        "G10"
+      ],
+      "preconditions": "空夹爪的目标开度处于机械行程内",
+      "state_handoff": "保持G01到达后的同一开度状态",
+      "final_goal": "保持窗口内开度和状态误差不超限",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C11",
+      "group": "flight-hover-waypoint-yaw-hold",
+      "name": "悬停、航点飞行、偏航与到达位置保持",
+      "embodiment": "cf2x_multirotor",
+      "steps": [
+        "F03",
+        "F04",
+        "F06",
+        "F03"
+      ],
+      "preconditions": "飞行器已处于合法空域，飞控与坐标系已注册",
+      "state_handoff": "最后F03的hold_position_m绑定F06.outputs.final_position_m",
+      "final_goal": "完成航点与偏航后保持实际到达位置",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C12",
+      "group": "flight-trajectory-yaw",
+      "name": "轨迹段飞行后偏航调整",
+      "embodiment": "cf2x_multirotor",
+      "steps": [
+        "F05",
+        "F06"
+      ],
+      "preconditions": "有限三维轨迹和空域约束已注册",
+      "state_handoff": "偏航从F05完成后的同一飞行状态开始",
+      "final_goal": "完成轨迹段后在到达位置调整偏航",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C13",
+      "group": "registered-detect-segment-color",
+      "name": "颜色目标检测、实例分割与颜色识别",
+      "embodiment": "registered_rgbd_sensor",
+      "steps": [
+        "P01",
+        "P02",
+        "P06"
+      ],
+      "preconditions": "分离的红、绿、蓝标记在已标定相机内可见",
+      "state_handoff": "P01.detections传给P02，P06裁剪只由检测框生成",
+      "final_goal": "同一目标检测、掩码和颜色均与独立参考一致",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_registered_perception.py"
+    }
+  ]
+}

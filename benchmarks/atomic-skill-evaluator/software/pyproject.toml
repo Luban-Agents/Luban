@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atomic-skill-software"
+version = "1.0.0"
+description = "Standalone embodied atomic skill catalog, validation and replay workbench."
+requires-python = ">=3.11,<3.12"
+dependencies = []
+
+[project.optional-dependencies]
+backends = ["numpy>=1.26,<3", "Pillow>=10,<13"]
+
+[dependency-groups]
+dev = ["pytest>=8,<9", "ruff>=0.9,<1"]
+
+[project.scripts]
+atomic-skill-software = "atomic_skill_app.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+atomic_skill_app = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+

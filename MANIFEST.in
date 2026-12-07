@@ -1,0 +1,20 @@
+include LICENSE NOTICE THIRD_PARTY_NOTICES.md pyproject.toml uv.lock
+include README.md mkdocs.yml
+recursive-include src *.py *.yaml py.typed
+recursive-include benchmarks/chemistry-bench-proto *.py *.proto
+recursive-include benchmarks/chemistry-bench-sim *.py *.yaml *.md
+recursive-include configs *.yaml *.json *.jsonl *.txt *.md
+recursive-include catalogs *.json *.jsonl *.md *.py *.png
+recursive-include scripts *.py *.sh
+recursive-include tests *.py
+recursive-include docs *.md *.svg *.png *.gif *.mp4 *.json
+include docs/reference/SOURCES.toml
+global-exclude *.py[cod] validation_report.json
+prune .release
+prune .venv
+prune dist
+prune runs
+include .gitignore
+recursive-include .github *.yml *.yaml *.md
+
+recursive-include requirements *.txt

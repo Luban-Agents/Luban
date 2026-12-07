@@ -1,0 +1,648 @@
+{
+  "catalog_version": "2.5.0",
+  "programs": [
+    {
+      "id": "C01",
+      "group": "grasp-force-hold",
+      "name": "抓取后调力并保持",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G03",
+        "G09",
+        "G10"
+      ],
+      "preconditions": "目标位于夹爪内且力控已标定",
+      "state_handoff": "持有关系来自G03输出，G09与G10绑定同一attachment_id",
+      "final_goal": "力调节后保持已抓取对象",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C02",
+      "group": "grasp-pull",
+      "name": "抓取后直线拉动",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G03",
+        "I02"
+      ],
+      "preconditions": "目标位于已注册工作台抓取区域",
+      "state_handoff": "G03的attachment_id绑定I02",
+      "final_goal": "持有同一对象并完成给定拉动位移",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C03",
+      "group": "grasp-lift-align-place",
+      "name": "抓取、抬升、对准与落座",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G03",
+        "I06",
+        "I09",
+        "I08"
+      ],
+      "preconditions": "对象可被夹持且支撑面已注册",
+      "state_handoff": "持续使用同一对象、bench_world和attachment_id",
+      "final_goal": "对象到达支撑面并满足落座终态",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C04",
+      "group": "grasp-lift-flip",
+      "name": "抓取抬升后翻转",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G03",
+        "I06",
+        "I12"
+      ],
+      "preconditions": "对象可夹持且抬升空间无障碍",
+      "state_handoff": "保持同一夹持关系，翻转前完成抬升",
+      "final_goal": "对象完成指定旋转且保持夹持",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C05",
+      "group": "grasp-insert-extract",
+      "name": "抓取抬升、对准、插入与拔出",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G03",
+        "I06",
+        "I09",
+        "I10",
+        "I11"
+      ],
+      "preconditions": "接收孔几何、间隙和对象已注册",
+      "state_handoff": "同一对象与attachment_id连续传递，执行期间无重置",
+      "final_goal": "对象先达到插入深度，再完成拔出位移",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C06",
+      "group": "gimbal-capture",
+      "name": "云台调整后位姿关联采图",
+      "embodiment": "two_axis_gimbal",
+      "steps": [
+        "U01",
+        "U02"
+      ],
+      "preconditions": "云台、相机外参及位姿流已注册",
+      "state_handoff": "U02使用U01执行后的同一相机姿态",
+      "final_goal": "图像与相机位姿满足时间同步要求",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C07",
+      "group": "ground-map-region",
+      "name": "自主定位、占据快照与可通行区估计",
+      "embodiment": "husky_differential_drive",
+      "steps": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "preconditions": "量程传感器、IMU、地图先验与底盘几何已标定",
+      "state_handoff": "N02.outputs.occupancy_ref传给N03",
+      "final_goal": "获得对应同一地图版本的可通行区域",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C08",
+      "group": "ground-move-stop",
+      "name": "底盘直线移动后受控停止",
+      "embodiment": "husky_differential_drive",
+      "steps": [
+        "M08",
+        "M10"
+      ],
+      "preconditions": "平坦场地内存在满足间隙的直线路段",
+      "state_handoff": "保持同一底盘实例，M10在M08后接管停止门控",
+      "final_goal": "完成位移并进入停止门控状态",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C09",
+      "group": "gripper-calibrate-adjust-test",
+      "name": "夹爪标定、调宽与阶跃响应自检",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G11",
+        "G01",
+        "G12"
+      ],
+      "preconditions": "夹爪内无对象",
+      "state_handoff": "同一夹爪顺序执行，不复位执行器",
+      "final_goal": "标定完成后调宽，并完成有限阶跃响应检查",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C10",
+      "group": "gripper-width-hold",
+      "name": "夹爪调宽后保持",
+      "embodiment": "panda_parallel_gripper",
+      "steps": [
+        "G01",
+        "G10"
+      ],
+      "preconditions": "空夹爪的目标开度处于机械行程内",
+      "state_handoff": "保持G01到达后的同一开度状态",
+      "final_goal": "保持窗口内开度和状态误差不超限",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C11",
+      "group": "flight-hover-waypoint-yaw-hold",
+      "name": "悬停、航点飞行、偏航与到达位置保持",
+      "embodiment": "cf2x_multirotor",
+      "steps": [
+        "F03",
+        "F04",
+        "F06",
+        "F03"
+      ],
+      "preconditions": "飞行器已处于合法空域，飞控与坐标系已注册",
+      "state_handoff": "最后F03的hold_position_m绑定F06.outputs.final_position_m",
+      "final_goal": "完成航点与偏航后保持实际到达位置",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "id": "C12",
+      "group": "flight-trajectory-yaw",
+      "name": "轨迹段飞行后偏航调整",
+      "embodiment": "cf2x_multirotor",
+      "steps": [
+        "F05",
+        "F06"
+      ],
+      "preconditions": "有限三维轨迹和空域约束已注册",
+      "state_handoff": "偏航从F05完成后的同一飞行状态开始",
+      "final_goal": "完成轨迹段后在到达位置调整偏航",
+      "reset_between_steps": false,
+      "max_attempts_per_step": 1,
+      "attempted": 50,
+      "passed": 50,
+      "success_rate": 1.0,
+      "builder": "scripts/run_native_compositions.py"
+    },
+    {
+      "group": "original-detect-segment",
+      "name": "原模型检测后实例分割",
+      "skills": [
+        "P01",
+        "P02"
+      ],
+      "replaces": "registered-detect-segment-color",
+      "binding": "P01.outputs.detections -> P02.inputs.detections",
+      "same_frame": true,
+      "same_world": true,
+      "attempts_per_step": 1,
+      "program_ref": "<HISTORICAL_PROJECT_ROOT>/final_original50/combo/trial-000/program.json",
+      "id": "C13",
+      "steps": [
+        "P01",
+        "P02"
+      ],
+      "preconditions": "受控可见工作区，RGB图像与实际模型服务可用"
+    },
+    {
+      "group": "grasp-lift-hold",
+      "name": "抓取抬升后保持",
+      "skills": [
+        "G03",
+        "I06",
+        "G10"
+      ],
+      "new_this_round": true,
+      "same_world": true,
+      "attempts_per_step": 1,
+      "formal_suite": "frozen50_fixed/grasp-lift-hold",
+      "program_ref": "<HISTORICAL_PROJECT_ROOT>/frozen50_fixed/grasp-lift-hold/trial-000/program.json",
+      "final_goal_example": {
+        "passed": true,
+        "metrics": {
+          "attachment_valid": true,
+          "displacement_m": [
+            2.2734567062643318e-05,
+            0.0029833203188507364,
+            0.058647670584183687
+          ]
+        },
+        "independent_raw_state": true
+      },
+      "id": "C14",
+      "steps": [
+        "G03",
+        "I06",
+        "G10"
+      ],
+      "preconditions": "目标已在夹持工作区并完成标定"
+    },
+    {
+      "group": "grasp-lift-force-place",
+      "name": "抓取抬升、调力与落座",
+      "skills": [
+        "G03",
+        "I06",
+        "G09",
+        "I08"
+      ],
+      "new_this_round": true,
+      "same_world": true,
+      "attempts_per_step": 1,
+      "formal_suite": "frozen50/grasp-lift-force-place",
+      "program_ref": "<HISTORICAL_PROJECT_ROOT>/frozen50/grasp-lift-force-place/trial-000/program.json",
+      "final_goal_example": {
+        "passed": true,
+        "metrics": {
+          "attachment_valid": true,
+          "displacement_m": [
+            -7.649124580455524e-05,
+            9.305477520894896e-05,
+            0.00010173224946308235
+          ],
+          "support_force_n": 0.5428806980748601
+        },
+        "independent_raw_state": true
+      },
+      "id": "C15",
+      "steps": [
+        "G03",
+        "I06",
+        "G09",
+        "I08"
+      ],
+      "preconditions": "目标已在夹持工作区并完成标定"
+    },
+    {
+      "group": "grasp-flip-restore",
+      "name": "抓取抬升、翻转与姿态恢复",
+      "skills": [
+        "G03",
+        "I06",
+        "I12",
+        "I12"
+      ],
+      "new_this_round": true,
+      "same_world": true,
+      "attempts_per_step": 1,
+      "formal_suite": "frozen50_final/grasp-flip-restore",
+      "program_ref": "<HISTORICAL_PROJECT_ROOT>/frozen50_final/grasp-flip-restore/trial-000/program.json",
+      "final_goal_example": {
+        "passed": true,
+        "metrics": {
+          "attachment_valid": true,
+          "displacement_m": [
+            -0.00018755022407945798,
+            1.7569426561585618e-05,
+            0.13460676089577306
+          ],
+          "orientation_restore_error_rad": 0.05895990349209855
+        },
+        "independent_raw_state": true
+      },
+      "id": "C16",
+      "steps": [
+        "G03",
+        "I06",
+        "I12",
+        "I12"
+      ],
+      "preconditions": "目标已在夹持工作区并完成标定"
+    },
+    {
+      "group": "grasp-align-hold",
+      "name": "抓取抬升、对准、调力与保持",
+      "skills": [
+        "G03",
+        "I06",
+        "I09",
+        "G09",
+        "G10"
+      ],
+      "new_this_round": true,
+      "same_world": true,
+      "attempts_per_step": 1,
+      "formal_suite": "frozen50/grasp-align-hold",
+      "program_ref": "<HISTORICAL_PROJECT_ROOT>/frozen50/grasp-align-hold/trial-000/program.json",
+      "final_goal_example": {
+        "passed": true,
+        "metrics": {
+          "attachment_valid": true,
+          "displacement_m": [
+            0.0294439298620357,
+            0.014780897591847754,
+            0.06978861518455476
+          ],
+          "final_alignment_error_m": 0.0006339585189856964
+        },
+        "independent_raw_state": true
+      },
+      "id": "C17",
+      "steps": [
+        "G03",
+        "I06",
+        "I09",
+        "G09",
+        "G10"
+      ],
+      "preconditions": "目标已在夹持工作区并完成标定"
+    },
+    {
+      "group": "grasp-pull-lift",
+      "name": "抓取拉动后抬升",
+      "skills": [
+        "G03",
+        "I02",
+        "I06"
+      ],
+      "new_this_round": true,
+      "same_world": true,
+      "attempts_per_step": 1,
+      "formal_suite": "frozen50/grasp-pull-lift",
+      "program_ref": "<HISTORICAL_PROJECT_ROOT>/frozen50/grasp-pull-lift/trial-000/program.json",
+      "final_goal_example": {
+        "passed": true,
+        "metrics": {
+          "attachment_valid": true,
+          "displacement_m": [
+            -0.03799110982625542,
+            0.0037254646687399375,
+            0.05800759893459673
+          ],
+          "final_displacement_error_m": 0.0046780753236365475
+        },
+        "independent_raw_state": true
+      },
+      "id": "C18",
+      "steps": [
+        "G03",
+        "I02",
+        "I06"
+      ],
+      "preconditions": "目标已在夹持工作区并完成标定"
+    },
+    {
+      "group": "ground-map-move-stop",
+      "name": "定位建图、区域估计、移动与停止",
+      "skills": [
+        "N01",
+        "N02",
+        "N03",
+        "M08",
+        "M10"
+      ],
+      "new_this_round": true,
+      "same_world": true,
+      "attempts_per_step": 1,
+      "formal_suite": "frozen50/ground-map-move-stop",
+      "program_ref": "<HISTORICAL_PROJECT_ROOT>/frozen50/ground-map-move-stop/trial-000/program.json",
+      "final_goal_example": {
+        "passed": true,
+        "metrics": {
+          "final_speed_mps": 0.0016292525387766562,
+          "stop_gate": true
+        },
+        "independent_raw_state": true
+      },
+      "id": "C19",
+      "steps": [
+        "N01",
+        "N02",
+        "N03",
+        "M08",
+        "M10"
+      ],
+      "preconditions": "底盘、传感器与路径净空已标定"
+    },
+    {
+      "group": "ground-dock-stop",
+      "name": "局部对接后停止",
+      "skills": [
+        "N06",
+        "M10"
+      ],
+      "new_this_round": true,
+      "same_world": true,
+      "attempts_per_step": 1,
+      "formal_suite": "frozen50/ground-dock-stop",
+      "program_ref": "<HISTORICAL_PROJECT_ROOT>/frozen50/ground-dock-stop/trial-000/program.json",
+      "final_goal_example": {
+        "passed": true,
+        "metrics": {
+          "final_speed_mps": 0.0017788344804930112,
+          "stop_gate": true
+        },
+        "independent_raw_state": true
+      },
+      "id": "C20",
+      "steps": [
+        "N06",
+        "M10"
+      ],
+      "preconditions": "底盘、传感器与路径净空已标定"
+    },
+    {
+      "group": "ground-path-stop",
+      "name": "路径跟随后停止",
+      "skills": [
+        "N05",
+        "M10"
+      ],
+      "new_this_round": true,
+      "same_world": true,
+      "attempts_per_step": 1,
+      "formal_suite": "frozen50/ground-path-stop",
+      "program_ref": "<HISTORICAL_PROJECT_ROOT>/frozen50/ground-path-stop/trial-000/program.json",
+      "final_goal_example": {
+        "passed": true,
+        "metrics": {
+          "final_speed_mps": 0.004160629470499549,
+          "stop_gate": true
+        },
+        "independent_raw_state": true
+      },
+      "id": "C21",
+      "steps": [
+        "N05",
+        "M10"
+      ],
+      "preconditions": "底盘、传感器与路径净空已标定"
+    },
+    {
+      "group": "flight-takeoff-waypoint",
+      "name": "起飞后航点移动",
+      "skills": [
+        "F01",
+        "F04"
+      ],
+      "new_this_round": true,
+      "same_world": true,
+      "attempts_per_step": 1,
+      "formal_suite": "frozen50/flight-takeoff-waypoint",
+      "program_ref": "<HISTORICAL_PROJECT_ROOT>/frozen50/flight-takeoff-waypoint/trial-000/program.json",
+      "final_goal_example": {
+        "passed": true,
+        "metrics": {
+          "final_position_error_m": 0.06974007928389914,
+          "final_speed_mps": 0.013133671881859682
+        },
+        "independent_raw_state": true
+      },
+      "id": "C22",
+      "steps": [
+        "F01",
+        "F04"
+      ],
+      "preconditions": "飞行器参数已标定，按程序使用地面或预热悬停初态"
+    },
+    {
+      "group": "flight-hover-yaw-hold",
+      "name": "悬停、偏航后保持",
+      "skills": [
+        "F03",
+        "F06",
+        "F03"
+      ],
+      "new_this_round": true,
+      "same_world": true,
+      "attempts_per_step": 1,
+      "formal_suite": "frozen50/flight-hover-yaw-hold",
+      "program_ref": "<HISTORICAL_PROJECT_ROOT>/frozen50/flight-hover-yaw-hold/trial-000/program.json",
+      "final_goal_example": {
+        "passed": true,
+        "metrics": {
+          "final_position_error_m": 0.06913006576815772,
+          "final_speed_mps": 0.010694459798990467
+        },
+        "independent_raw_state": true
+      },
+      "id": "C23",
+      "steps": [
+        "F03",
+        "F06",
+        "F03"
+      ],
+      "preconditions": "飞行器参数已标定，按程序使用地面或预热悬停初态"
+    },
+    {
+      "group": "flight-track-brake-hold",
+      "name": "轨迹飞行、制动与保持",
+      "skills": [
+        "F05",
+        "F08",
+        "F03"
+      ],
+      "new_this_round": true,
+      "same_world": true,
+      "attempts_per_step": 1,
+      "formal_suite": "frozen50/flight-track-brake-hold",
+      "program_ref": "<HISTORICAL_PROJECT_ROOT>/frozen50/flight-track-brake-hold/trial-000/program.json",
+      "final_goal_example": {
+        "passed": true,
+        "metrics": {
+          "final_position_error_m": 0.053107496705778315,
+          "final_speed_mps": 0.006913932205394229
+        },
+        "independent_raw_state": true
+      },
+      "id": "C24",
+      "steps": [
+        "F05",
+        "F08",
+        "F03"
+      ],
+      "preconditions": "飞行器参数已标定，按程序使用地面或预热悬停初态"
+    },
+    {
+      "group": "grasp-lift-force-hold",
+      "name": "抓取抬升、调力与保持",
+      "skills": [
+        "G03",
+        "I06",
+        "G09",
+        "G10"
+      ],
+      "new_this_round": true,
+      "same_world": true,
+      "attempts_per_step": 1,
+      "formal_suite": "frozen50_final/grasp-lift-force-hold",
+      "program_ref": "<HISTORICAL_PROJECT_ROOT>/frozen50_final/grasp-lift-force-hold/trial-000/program.json",
+      "final_goal_example": {
+        "passed": true,
+        "metrics": {
+          "attachment_valid": true,
+          "displacement_m": [
+            -4.015926648337498e-05,
+            5.115471738069289e-05,
+            0.058650481309695524
+          ]
+        },
+        "independent_raw_state": true
+      },
+      "id": "C25",
+      "steps": [
+        "G03",
+        "I06",
+        "G09",
+        "G10"
+      ],
+      "preconditions": "目标已在夹持工作区并完成标定"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "from_catalog_version": "2.2.0",
+  "to_catalog_version": "2.3.0",
+  "date": "2026-10-05",
+  "removed": [
+    {
+      "id": "G07",
+      "name": "enable_suction",
+      "reason": "完整契约输出vacuum_kpa/leak_rate_kpa_s/residual_vacuum_kpa需要真空传感反馈；两个仿真SDK审计确认无该通道，机械组件证据归档于catalog64_20261003_v1/industrial_suction_r2。",
+      "historical_evidence": "保留于catalogs/v2.2与results原始记录"
+    },
+    {
+      "id": "G08",
+      "name": "disable_suction",
+      "reason": "完整契约输出vacuum_kpa/leak_rate_kpa_s/residual_vacuum_kpa需要真空传感反馈；两个仿真SDK审计确认无该通道，机械组件证据归档于catalog64_20261003_v1/industrial_suction_r2。",
+      "historical_evidence": "保留于catalogs/v2.2与results原始记录"
+    }
+  ],
+  "added": [
+    {
+      "id": "G11",
+      "name": "calibrate_gripper_zero",
+      "basis": "复用G01已验证的宽度与力观测通道；空载多轮闭合零位标定。"
+    },
+    {
+      "id": "G12",
+      "name": "step_gripper_response",
+      "basis": "复用同通道；空载阶跃开度响应自检，与G01静态定宽语义分离。"
+    }
+  ],
+  "retained": {
+    "count": 62,
+    "contract_text_unchanged": true,
+    "version_renumbered": "2.2.0 -> 2.3.0（随目录版本）"
+  }
+}

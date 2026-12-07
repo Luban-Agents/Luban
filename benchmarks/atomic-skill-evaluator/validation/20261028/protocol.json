@@ -1,0 +1,14 @@
+{
+  "source_commit": "3fa6814880d95c7dcec71435f00b7f2234cc8265",
+  "backend_sha256": "256d8842771ccfbcb3c201f9e929c0f941f905a769f8ad2267d99ea3416021e6",
+  "rounds": 3,
+  "trials_per_item_per_round": 50,
+  "workers": 8,
+  "seed_start": 43841001,
+  "round_seed_stride": 1000000,
+  "historical_results_reused": false,
+  "atomic_rate_strictly_greater_than": 0.9,
+  "composite_rate_at_least": 0.6,
+  "automatic_retries": 0,
+  "raw_evidence_losslessly_archived": true
+}

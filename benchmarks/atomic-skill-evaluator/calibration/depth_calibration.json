@@ -1,0 +1,12 @@
+{
+  "scale": 0.5138705474614492,
+  "offset_m": 0.11066754783858905,
+  "pixels": 15083,
+  "known_target_top_z_m": 0.002,
+  "expected_depth_source": "registered plane and camera intrinsics/extrinsics; not test depth buffer",
+  "test_oracle_used": false,
+  "calibration_model_call_ids": [
+    720
+  ],
+  "frozen_before_test": true
+}

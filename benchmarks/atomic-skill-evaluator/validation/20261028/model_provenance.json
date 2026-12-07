@@ -1,0 +1,189 @@
+{
+  "precision": "Complete checkpoints without weight quantization; Qwen inference uses BF16",
+  "qwen_official_repository": "Qwen/Qwen3-VL-8B-Instruct",
+  "qwen_official_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "qwen_weight_hashes_equal_modelscope": true,
+  "qwen_download_sources": [
+    "ModelScope for initial files and first two weight shards",
+    "Hugging Face for final two weight shards, matching the ModelScope hashes"
+  ],
+  "models": [
+    {
+      "repository": "facebook/sam3",
+      "requested_revision": "master",
+      "metadata_provider": "ModelScope",
+      "source_files": [
+        {
+          "path": "LICENSE",
+          "revision": "f8ee5d16d5c30d0e87b1d22cbd358ce97761df56",
+          "sha256": "bec48f70bd37bf8280a9d1ebf01642d26086f6122ba735baa08fe03c5a6e7448",
+          "bytes": 7352
+        },
+        {
+          "path": "README.md",
+          "revision": "96f3e1b404ba14f2cfac60ee6ae87c269a7b7923",
+          "sha256": "1ac8a322aa4a797db79cbc334acee7c0cae8635032b71c7d5b23ae63a05f4bd5",
+          "bytes": 26038
+        },
+        {
+          "path": "sam3.pt",
+          "revision": "f8ee5d16d5c30d0e87b1d22cbd358ce97761df56",
+          "sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+          "bytes": 3450062241
+        }
+      ]
+    },
+    {
+      "repository": "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+      "requested_revision": "d4a38486047053dd91214aa59f20ea5b51a2eaa9",
+      "metadata_provider": "ModelScope",
+      "source_files": [
+        {
+          "path": ".gitattributes",
+          "revision": "d4a38486047053dd91214aa59f20ea5b51a2eaa9",
+          "sha256": "72202216d5d2650259b8ef1ba1603b20e6df311cded7d3ec3bf2dfd0b91c9a23",
+          "bytes": 1573
+        },
+        {
+          "path": "README.md",
+          "revision": "d4a38486047053dd91214aa59f20ea5b51a2eaa9",
+          "sha256": "521e7905b3df074a81f3c7e79a959e9226777b4a5765de1697a816d1965e927e",
+          "bytes": 4961
+        },
+        {
+          "path": "config.json",
+          "revision": "d4a38486047053dd91214aa59f20ea5b51a2eaa9",
+          "sha256": "0b1d9fc591693d16b864249a9cfcf5264c8c00be999c1643fa1c64dc105d55f8",
+          "bytes": 1063
+        },
+        {
+          "path": "configuration.json",
+          "revision": "d4a38486047053dd91214aa59f20ea5b51a2eaa9",
+          "sha256": "b684d553257b2ca379fd5dfdf96a6e4a633eec3b969c97119c9875465a7c07a8",
+          "bytes": 74
+        },
+        {
+          "path": "model.safetensors",
+          "revision": "d4a38486047053dd91214aa59f20ea5b51a2eaa9",
+          "sha256": "e990eb82fbf11b05b7813261196a2b841bdcf5a05f64396724a8987fa90504a3",
+          "bytes": 99173660
+        },
+        {
+          "path": "preprocessor_config.json",
+          "revision": "d4a38486047053dd91214aa59f20ea5b51a2eaa9",
+          "sha256": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063",
+          "bytes": 437
+        }
+      ]
+    },
+    {
+      "repository": "Qwen/Qwen3-VL-8B-Instruct",
+      "requested_revision": "master",
+      "metadata_provider": "ModelScope",
+      "source_files": [
+        {
+          "path": ".gitattributes",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "a5495ebc1ee4aefa572199fbbc5f9556129f4a33bb4d4aa1f3d3db13ccda85a9",
+          "bytes": 2449
+        },
+        {
+          "path": "README.md",
+          "revision": "5d854aab08710c16b980ec6d603d863b3821b915",
+          "sha256": "6d5d06e0c3f069097002445d30dce9ee107db3afaf15563f09e6df49b8dcb4d7",
+          "bytes": 7133
+        },
+        {
+          "path": "chat_template.json",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
+          "bytes": 5499
+        },
+        {
+          "path": "config.json",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+          "bytes": 1474
+        },
+        {
+          "path": "configuration.json",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+          "bytes": 73
+        },
+        {
+          "path": "generation_config.json",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
+          "bytes": 269
+        },
+        {
+          "path": "merges.txt",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "bytes": 1671839
+        },
+        {
+          "path": "model-00001-of-00004.safetensors",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "d5d0aef0eb170fc7453a296c43c0849a56f510555d3588e4fd662bb35490aefa",
+          "bytes": 4902275944
+        },
+        {
+          "path": "model-00002-of-00004.safetensors",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "8be88fb5501e4d5719a6d4cc212e6a13480330e74f3e8c77daa1a68f199106b5",
+          "bytes": 4915962496
+        },
+        {
+          "path": "model-00003-of-00004.safetensors",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "83de00eafe6e0d57ccd009dbcf71c9974d74df2f016c27afb7e95aafd16b2192",
+          "bytes": 4999831048
+        },
+        {
+          "path": "model-00004-of-00004.safetensors",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "0a88b98e9f96270973f567e6a2c103ede6ccdf915ca3075e21c755604d0377a5",
+          "bytes": 2716270024
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+          "bytes": 67759
+        },
+        {
+          "path": "preprocessor_config.json",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+          "bytes": 390
+        },
+        {
+          "path": "tokenizer.json",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+          "bytes": 7032403
+        },
+        {
+          "path": "tokenizer_config.json",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+          "bytes": 10868
+        },
+        {
+          "path": "video_preprocessor_config.json",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+          "bytes": 385
+        },
+        {
+          "path": "vocab.json",
+          "revision": "1610d9f98460d59272cd9963efdf92f0cd3c8dc9",
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "bytes": 2776833
+        }
+      ]
+    }
+  ]
+}

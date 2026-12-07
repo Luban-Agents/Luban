@@ -1,0 +1,8 @@
+{
+  "native_python": "/absolute/path/to/envs/native/bin/python",
+  "sdk_python": "/absolute/path/to/envs/sdk/bin/python",
+  "model_python": "/absolute/path/to/envs/model/bin/python",
+  "qwen_checkpoint": "/absolute/path/to/models/Qwen3-VL-8B-Instruct",
+  "sam3_checkpoint": "/absolute/path/to/models/sam3/sam3.pt",
+  "depth_checkpoint": "/absolute/path/to/models/Depth-Anything-V2-Metric-Indoor-Small-hf"
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "catalog_version": "2.2.0",
+  "title": "V2.1 → V2.2 迁移账本（仅状态升级，无契约语义改动）",
+  "sources": {
+    "v2_1": "catalogs/v2.1/atomic_skills.json",
+    "v2_2": "catalogs/v2.2/atomic_skills.json",
+    "v2_2_sha256": "3c5c8b6c8fe133fdc57dbadf52cc1d42d96246d05d926fc1da87c3be70e08375"
+  },
+  "counts": {
+    "skills_total": 64,
+    "contract_semantics_changed": 0,
+    "promoted": 9,
+    "maturity_distribution": {
+      "declared": 55,
+      "backend_bound": 1,
+      "verified": 8
+    }
+  },
+  "promotions": [
+    {
+      "skill_id": "M01",
+      "maturity": "verified",
+      "executor_status": "implemented",
+      "verifier_status": "implemented",
+      "evidence_index": "catalogs/v2.2/skill_bundles/{skill_id}/evidence/index.json"
+    },
+    {
+      "skill_id": "M02",
+      "maturity": "verified",
+      "executor_status": "implemented",
+      "verifier_status": "implemented",
+      "evidence_index": "catalogs/v2.2/skill_bundles/{skill_id}/evidence/index.json"
+    },
+    {
+      "skill_id": "M03",
+      "maturity": "verified",
+      "executor_status": "implemented",
+      "verifier_status": "implemented",
+      "evidence_index": "catalogs/v2.2/skill_bundles/{skill_id}/evidence/index.json"
+    },
+    {
+      "skill_id": "M04",
+      "maturity": "verified",
+      "executor_status": "implemented",
+      "verifier_status": "implemented",
+      "evidence_index": "catalogs/v2.2/skill_bundles/{skill_id}/evidence/index.json"
+    },
+    {
+      "skill_id": "P01",
+      "maturity": "verified",
+      "executor_status": "implemented",
+      "verifier_status": "implemented",
+      "evidence_index": "catalogs/v2.2/skill_bundles/{skill_id}/evidence/index.json"
+    },
+    {
+      "skill_id": "P02",
+      "maturity": "verified",
+      "executor_status": "implemented",
+      "verifier_status": "implemented",
+      "evidence_index": "catalogs/v2.2/skill_bundles/{skill_id}/evidence/index.json"
+    },
+    {
+      "skill_id": "P06",
+      "maturity": "verified",
+      "executor_status": "implemented",
+      "verifier_status": "implemented",
+      "evidence_index": "catalogs/v2.2/skill_bundles/{skill_id}/evidence/index.json"
+    },
+    {
+      "skill_id": "P09",
+      "maturity": "backend_bound",
+      "executor_status": "implemented",
+      "verifier_status": "implemented",
+      "evidence_index": "catalogs/v2.2/skill_bundles/{skill_id}/evidence/index.json"
+    },
+    {
+      "skill_id": "P12",
+      "maturity": "verified",
+      "executor_status": "implemented",
+      "verifier_status": "implemented",
+      "evidence_index": "catalogs/v2.2/skill_bundles/{skill_id}/evidence/index.json"
+    }
+  ]
+}
